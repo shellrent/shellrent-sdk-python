@@ -22,10 +22,19 @@ class DomainDetail:
     """Domain of the account, with its nameservers, its data at the registry and the status of DNSSEC"""
 
     domain_id: int
+    purchase_id: int
+    """ Id of the purchase of the domain, with its renewal, automatic renewal and prices (`GET
+    /api/v3/purchases/{purchase_id}`) """
     tld_id: int
     """ Id of the TLD of the domain (`GET /api/v3/tlds/{tld_id}`) """
     domain_name: DomainName
     """ Name of a domain, whole and split into name and extension, in Unicode and in punycode """
+    date_expiry: datetime.date | None
+    """ Expiry of the domain service: the date by which the domain must be renewed (`date_expiry` of the purchase).
+    It can differ from `domain_data.registry_expiry`, the expiry at the registry, because of rules of the
+    registries: some renew the domain automatically and update their expiry independently of the service, others
+    require the renewal before the expiry. Null until the purchase is activated, for example while the domain is
+    being registered """
     dns_type: DnsType
     """ Nameserver type of a domain, which decides where its DNS zone is managed """
     dns_account: None | str
@@ -34,7 +43,9 @@ class DomainDetail:
     nameservers: list[DomainNameserver]
     """ Nameservers of the domain; `sort` gives their order """
     domain_data: DomainData | None
-    """ Data of the domain at the registry; null when there are none """
+    """ Data of the domain at the registry; null when there are none, for example while the domain is being
+    registered, or some days after the registrar no longer has the domain (for example after an outgoing transfer)
+    """
     contacts_count: int
     """ Number of active contacts of the domain """
     dnssec_enabled: bool
@@ -54,9 +65,17 @@ class DomainDetail:
 
         domain_id = self.domain_id
 
+        purchase_id = self.purchase_id
+
         tld_id = self.tld_id
 
         domain_name = self.domain_name.to_dict()
+
+        date_expiry: None | str
+        if isinstance(self.date_expiry, datetime.date):
+            date_expiry = self.date_expiry.isoformat()
+        else:
+            date_expiry = self.date_expiry
 
         dns_type = self.dns_type.to_dict()
 
@@ -97,8 +116,10 @@ class DomainDetail:
         field_dict.update(
             {
                 "domain_id": domain_id,
+                "purchase_id": purchase_id,
                 "tld_id": tld_id,
                 "domain_name": domain_name,
+                "date_expiry": date_expiry,
                 "dns_type": dns_type,
                 "dns_account": dns_account,
                 "nameservers": nameservers,
@@ -123,9 +144,26 @@ class DomainDetail:
         d = dict(src_dict)
         domain_id = d.pop("domain_id")
 
+        purchase_id = d.pop("purchase_id")
+
         tld_id = d.pop("tld_id")
 
         domain_name = DomainName.from_dict(d.pop("domain_name"))
+
+        def _parse_date_expiry(data: object) -> datetime.date | None:
+            if data is None:
+                return data
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                date_expiry_type_0 = datetime.date.fromisoformat(data)
+
+                return date_expiry_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(datetime.date | None, data)
+
+        date_expiry = _parse_date_expiry(d.pop("date_expiry"))
 
         dns_type = DnsType.from_dict(d.pop("dns_type"))
 
@@ -196,8 +234,10 @@ class DomainDetail:
 
         domain_detail = cls(
             domain_id=domain_id,
+            purchase_id=purchase_id,
             tld_id=tld_id,
             domain_name=domain_name,
+            date_expiry=date_expiry,
             dns_type=dns_type,
             dns_account=dns_account,
             nameservers=nameservers,

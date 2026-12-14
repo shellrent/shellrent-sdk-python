@@ -87,9 +87,13 @@ def sync_detailed(
 ) -> Response[ApiError | HostingDnsRecordListResponse]:
     """Get hosting DNS records
 
-     Lists the default DNS records of the hosting: those of its web server and of its mail server, which
-    point the domain to the hosting. They are not read from the DNS zone of the domain; a subdomain
-    returns those of its main hosting
+     Lists the DNS records that the hosting expects, the same of the DNS page of the hosting in the
+    control panel: those of the website (`group` `web`: web and database servers, with the dedicated IP
+    of the hosting in the `A` records when it has one) and those of the email (`group` `mail`: mail, MX
+    and SMTP servers, plus the TXT record of the active DKIM key). They are not the records published in
+    the DNS zone of the domain: compare them with `GET /api/v3/domains/{domain_id}/dns/records` when the
+    DNS of the domain is ours, otherwise with a public DNS query. A subdomain returns those of its main
+    hosting
 
     Args:
         hosting_id (int):
@@ -120,9 +124,13 @@ def sync(
 ) -> ApiError | HostingDnsRecordListResponse | None:
     """Get hosting DNS records
 
-     Lists the default DNS records of the hosting: those of its web server and of its mail server, which
-    point the domain to the hosting. They are not read from the DNS zone of the domain; a subdomain
-    returns those of its main hosting
+     Lists the DNS records that the hosting expects, the same of the DNS page of the hosting in the
+    control panel: those of the website (`group` `web`: web and database servers, with the dedicated IP
+    of the hosting in the `A` records when it has one) and those of the email (`group` `mail`: mail, MX
+    and SMTP servers, plus the TXT record of the active DKIM key). They are not the records published in
+    the DNS zone of the domain: compare them with `GET /api/v3/domains/{domain_id}/dns/records` when the
+    DNS of the domain is ours, otherwise with a public DNS query. A subdomain returns those of its main
+    hosting
 
     Args:
         hosting_id (int):
@@ -148,9 +156,13 @@ async def asyncio_detailed(
 ) -> Response[ApiError | HostingDnsRecordListResponse]:
     """Get hosting DNS records
 
-     Lists the default DNS records of the hosting: those of its web server and of its mail server, which
-    point the domain to the hosting. They are not read from the DNS zone of the domain; a subdomain
-    returns those of its main hosting
+     Lists the DNS records that the hosting expects, the same of the DNS page of the hosting in the
+    control panel: those of the website (`group` `web`: web and database servers, with the dedicated IP
+    of the hosting in the `A` records when it has one) and those of the email (`group` `mail`: mail, MX
+    and SMTP servers, plus the TXT record of the active DKIM key). They are not the records published in
+    the DNS zone of the domain: compare them with `GET /api/v3/domains/{domain_id}/dns/records` when the
+    DNS of the domain is ours, otherwise with a public DNS query. A subdomain returns those of its main
+    hosting
 
     Args:
         hosting_id (int):
@@ -179,9 +191,13 @@ async def asyncio(
 ) -> ApiError | HostingDnsRecordListResponse | None:
     """Get hosting DNS records
 
-     Lists the default DNS records of the hosting: those of its web server and of its mail server, which
-    point the domain to the hosting. They are not read from the DNS zone of the domain; a subdomain
-    returns those of its main hosting
+     Lists the DNS records that the hosting expects, the same of the DNS page of the hosting in the
+    control panel: those of the website (`group` `web`: web and database servers, with the dedicated IP
+    of the hosting in the `A` records when it has one) and those of the email (`group` `mail`: mail, MX
+    and SMTP servers, plus the TXT record of the active DKIM key). They are not the records published in
+    the DNS zone of the domain: compare them with `GET /api/v3/domains/{domain_id}/dns/records` when the
+    DNS of the domain is ours, otherwise with a public DNS query. A subdomain returns those of its main
+    hosting
 
     Args:
         hosting_id (int):

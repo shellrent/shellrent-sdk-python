@@ -51,8 +51,7 @@ class Service:
     """ Whether the service can be bought as an additional service after the activation of its primary service
     (aftersale) """
     is_quantifiable: bool | None
-    """ Whether the service can be added to the cart more than once; the quantity of one purchase is set by
-    `quantity_min` and `quantity_max` """
+    """ Whether the quantity of one purchase can be chosen, between `quantity_min` and `quantity_max` """
     quantity_min: int | None
     """ Minimum quantity of the service in one purchase """
     quantity_max: int | None

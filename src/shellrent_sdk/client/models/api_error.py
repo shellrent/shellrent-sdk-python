@@ -35,7 +35,8 @@ class ApiError:
     data: Any
     """ Always null in error responses """
     meta: ApiErrorMetaType0 | None
-    """ Null, except in validation errors (HTTP 400 with error 1000), where it contains `errors` """
+    """ Null, except in validation errors (HTTP 400 with error 1000), where it contains `errors`, and in the
+    conflicts that have a coded reason (HTTP 409 with error 1400), where it contains `reason` """
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:

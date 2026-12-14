@@ -6,14 +6,25 @@ from typing import Any, Self, TypeVar, cast
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
+from ..models.hosting_dns_record_group import HostingDnsRecordGroup
+from ..models.hosting_dns_record_source import HostingDnsRecordSource
+
 T = TypeVar("T", bound="HostingDnsRecord")
 
 
 @_attrs_define
 class HostingDnsRecord:
-    """Default DNS record of the hosting, from its web server or its mail server"""
+    """DNS record that the hosting expects: a default record of its web or mail servers, or the expected DKIM record"""
 
-    dns_record_id: int
+    dns_record_id: int | None
+    """ Id of the default record of the server; null for the DKIM record (`source` `dkim`), which is not a record of
+    the servers """
+    group: HostingDnsRecordGroup
+    """ Group of the record: `web` for the website (records of the web and database servers), `mail` for the email
+    (records of the mail, MX and SMTP servers, and the DKIM record) """
+    source: HostingDnsRecordSource
+    """ Where the record comes from: `server` for a default record of the servers of the hosting, `dkim` for the TXT
+    record of the active DKIM key of the hosting (`<selector>._domainkey`) """
     type_: str
     """ Type of the record, for example `A`, `CNAME`, `MX`, `TXT` or `SRV` """
     host: str
@@ -47,7 +58,12 @@ class HostingDnsRecord:
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
+        dns_record_id: int | None
         dns_record_id = self.dns_record_id
+
+        group = self.group.value
+
+        source = self.source.value
 
         type_ = self.type_
 
@@ -93,6 +109,8 @@ class HostingDnsRecord:
         field_dict.update(
             {
                 "dns_record_id": dns_record_id,
+                "group": group,
+                "source": source,
                 "type": type_,
                 "host": host,
                 "destination": destination,
@@ -115,7 +133,17 @@ class HostingDnsRecord:
     @classmethod
     def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
-        dns_record_id = d.pop("dns_record_id")
+
+        def _parse_dns_record_id(data: object) -> int | None:
+            if data is None:
+                return data
+            return cast(int | None, data)
+
+        dns_record_id = _parse_dns_record_id(d.pop("dns_record_id"))
+
+        group = HostingDnsRecordGroup(d.pop("group"))
+
+        source = HostingDnsRecordSource(d.pop("source"))
 
         type_ = d.pop("type")
 
@@ -204,6 +232,8 @@ class HostingDnsRecord:
 
         hosting_dns_record = cls(
             dns_record_id=dns_record_id,
+            group=group,
+            source=source,
             type_=type_,
             host=host,
             destination=destination,

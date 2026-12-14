@@ -32,7 +32,8 @@ class HostingSslCertificateCanInstall:
     and the CNAME record in `dns_delegation` is missing. `LIMIT_REACHED`: too many Let's Encrypt installations on
     the hosting in the last days. `HOSTING_NOT_ACTIVE`: the activation of the hosting has not been completed yet.
     `MAIL_NOT_SUPPORTED`: the mail server of the hosting does not accept certificates. `OPERATION_RUNNING`: another
-    installation or operation is running on the hosting """
+    installation or operation is running on the hosting. `NOT_SUPPORTED`: the SSL certificates of the hosting cannot
+    be managed here, as on cPanel hostings, where they are managed from the cPanel control panel """
     message: None | str
     """ Description of `reason`; null when the installation can start """
     dns_delegation: HostingSslDnsDelegation | None

@@ -33,6 +33,10 @@ from .buy_service_domain_request import BuyServiceDomainRequest
 from .buy_service_domain_request_configuration import BuyServiceDomainRequestConfiguration
 from .buy_service_domain_request_data import BuyServiceDomainRequestData
 from .buy_service_domain_request_data_contact_data import BuyServiceDomainRequestDataContactData
+from .buy_service_hosting_request import BuyServiceHostingRequest
+from .buy_service_hosting_request_configuration import BuyServiceHostingRequestConfiguration
+from .buy_service_hosting_request_data import BuyServiceHostingRequestData
+from .buy_service_hosting_request_data_contact_data import BuyServiceHostingRequestDataContactData
 from .buy_service_microsoft_365_request import BuyServiceMicrosoft365Request
 from .buy_service_microsoft_365_request_data import BuyServiceMicrosoft365RequestData
 from .buy_service_microsoft_365_request_data_locale import BuyServiceMicrosoft365RequestDataLocale
@@ -189,8 +193,17 @@ from .hosting_cronjob_response import HostingCronjobResponse
 from .hosting_database import HostingDatabase
 from .hosting_database_list_response import HostingDatabaseListResponse
 from .hosting_database_response import HostingDatabaseResponse
+from .hosting_dns_choice import HostingDnsChoice
 from .hosting_dns_record import HostingDnsRecord
+from .hosting_dns_record_group import HostingDnsRecordGroup
 from .hosting_dns_record_list_response import HostingDnsRecordListResponse
+from .hosting_dns_record_source import HostingDnsRecordSource
+from .hosting_domain_availability import HostingDomainAvailability
+from .hosting_domain_availability_response import HostingDomainAvailabilityResponse
+from .hosting_domain_choice import HostingDomainChoice
+from .hosting_domain_choice_strategy import HostingDomainChoiceStrategy
+from .hosting_domain_rejection_reason import HostingDomainRejectionReason
+from .hosting_domain_status import HostingDomainStatus
 from .hosting_email_alias import HostingEmailAlias
 from .hosting_email_alias_create_request import HostingEmailAliasCreateRequest
 from .hosting_email_alias_list_response import HostingEmailAliasListResponse
@@ -234,6 +247,7 @@ from .hosting_php_version import HostingPhpVersion
 from .hosting_php_version_list_response import HostingPhpVersionListResponse
 from .hosting_php_version_update_request import HostingPhpVersionUpdateRequest
 from .hosting_response import HostingResponse
+from .hosting_service_choice import HostingServiceChoice
 from .hosting_ssl_certificate import HostingSslCertificate
 from .hosting_ssl_certificate_can_install import HostingSslCertificateCanInstall
 from .hosting_ssl_certificate_can_install_reason import HostingSslCertificateCanInstallReason
@@ -551,6 +565,10 @@ __all__ = (
     "BuyServiceDomainRequestConfiguration",
     "BuyServiceDomainRequestData",
     "BuyServiceDomainRequestDataContactData",
+    "BuyServiceHostingRequest",
+    "BuyServiceHostingRequestConfiguration",
+    "BuyServiceHostingRequestData",
+    "BuyServiceHostingRequestDataContactData",
     "BuyServiceMicrosoft365Request",
     "BuyServiceMicrosoft365RequestData",
     "BuyServiceMicrosoft365RequestDataLocale",
@@ -679,8 +697,17 @@ __all__ = (
     "HostingDatabase",
     "HostingDatabaseListResponse",
     "HostingDatabaseResponse",
+    "HostingDnsChoice",
     "HostingDnsRecord",
+    "HostingDnsRecordGroup",
     "HostingDnsRecordListResponse",
+    "HostingDnsRecordSource",
+    "HostingDomainAvailability",
+    "HostingDomainAvailabilityResponse",
+    "HostingDomainChoice",
+    "HostingDomainChoiceStrategy",
+    "HostingDomainRejectionReason",
+    "HostingDomainStatus",
     "HostingEmailAlias",
     "HostingEmailAliasCreateRequest",
     "HostingEmailAliasListResponse",
@@ -718,6 +745,7 @@ __all__ = (
     "HostingPhpVersionListResponse",
     "HostingPhpVersionUpdateRequest",
     "HostingResponse",
+    "HostingServiceChoice",
     "HostingSslCertificate",
     "HostingSslCertificateCanInstall",
     "HostingSslCertificateCanInstallReason",

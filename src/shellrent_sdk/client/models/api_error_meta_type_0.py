@@ -17,10 +17,15 @@ T = TypeVar("T", bound="ApiErrorMetaType0")
 
 @_attrs_define
 class ApiErrorMetaType0:
-    """Null, except in validation errors (HTTP 400 with error 1000), where it contains `errors`"""
+    """Null, except in validation errors (HTTP 400 with error 1000), where it contains `errors`, and in the conflicts that
+    have a coded reason (HTTP 409 with error 1400), where it contains `reason`
+
+    """
 
     errors: ApiErrorMetaType0Errors | Unset = UNSET
     """ Errors for each field: path of the field (e.g. cpu, configuration.ram, ids[3]) => messages """
+    reason: str | Unset = UNSET
+    """ Code of the reason of a conflict, for the operations that document their codes in their description """
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -28,11 +33,15 @@ class ApiErrorMetaType0:
         if not isinstance(self.errors, Unset):
             errors = self.errors.to_dict()
 
+        reason = self.reason
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if errors is not UNSET:
             field_dict["errors"] = errors
+        if reason is not UNSET:
+            field_dict["reason"] = reason
 
         return field_dict
 
@@ -48,8 +57,11 @@ class ApiErrorMetaType0:
         else:
             errors = ApiErrorMetaType0Errors.from_dict(_errors)
 
+        reason = d.pop("reason", UNSET)
+
         api_error_meta_type_0 = cls(
             errors=errors,
+            reason=reason,
         )
 
         api_error_meta_type_0.additional_properties = d

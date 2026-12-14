@@ -110,7 +110,8 @@ def sync_detailed(
     start, and which record to create. 409 when a certificate is already installed on the destination,
     the CNAME record is missing, the limit of Let's Encrypt installations is reached, the hosting is not
     active yet or an operation is running; 403 when the mail server of the hosting does not accept
-    certificates
+    certificates, or when the SSL certificates of the hosting are managed from its control panel (cPanel
+    hostings)
 
     Args:
         hosting_id (int):
@@ -153,7 +154,8 @@ def sync(
     start, and which record to create. 409 when a certificate is already installed on the destination,
     the CNAME record is missing, the limit of Let's Encrypt installations is reached, the hosting is not
     active yet or an operation is running; 403 when the mail server of the hosting does not accept
-    certificates
+    certificates, or when the SSL certificates of the hosting are managed from its control panel (cPanel
+    hostings)
 
     Args:
         hosting_id (int):
@@ -191,7 +193,8 @@ async def asyncio_detailed(
     start, and which record to create. 409 when a certificate is already installed on the destination,
     the CNAME record is missing, the limit of Let's Encrypt installations is reached, the hosting is not
     active yet or an operation is running; 403 when the mail server of the hosting does not accept
-    certificates
+    certificates, or when the SSL certificates of the hosting are managed from its control panel (cPanel
+    hostings)
 
     Args:
         hosting_id (int):
@@ -232,7 +235,8 @@ async def asyncio(
     start, and which record to create. 409 when a certificate is already installed on the destination,
     the CNAME record is missing, the limit of Let's Encrypt installations is reached, the hosting is not
     active yet or an operation is running; 403 when the mail server of the hosting does not accept
-    certificates
+    certificates, or when the SSL certificates of the hosting are managed from its control panel (cPanel
+    hostings)
 
     Args:
         hosting_id (int):

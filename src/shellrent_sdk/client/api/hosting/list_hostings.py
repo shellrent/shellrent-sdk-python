@@ -12,11 +12,20 @@ from ...types import UNSET, Response, Unset
 
 def _get_kwargs(
     *,
+    domain_name: str | Unset = UNSET,
+    service_code: str | Unset = UNSET,
+    include_subdomains: bool | Unset = False,
     page: int | Unset = 1,
     per_page: int | Unset = 20,
 ) -> dict[str, Any]:
 
     params: dict[str, Any] = {}
+
+    params["domain_name"] = domain_name
+
+    params["service_code"] = service_code
+
+    params["include_subdomains"] = include_subdomains
 
     params["page"] = page
 
@@ -91,15 +100,21 @@ def _build_response(
 def sync_detailed(
     *,
     client: AuthenticatedClient,
+    domain_name: str | Unset = UNSET,
+    service_code: str | Unset = UNSET,
+    include_subdomains: bool | Unset = False,
     page: int | Unset = 1,
     per_page: int | Unset = 20,
 ) -> Response[ApiError | HostingPaginatedListResponse]:
     """List all hostings
 
      Lists the active main hostings of the account, one for each hosting purchase; their subdomains are
-    not included
+    included only with `include_subdomains`. The filters find a hosting by its name or by its service
 
     Args:
+        domain_name (str | Unset):
+        service_code (str | Unset):
+        include_subdomains (bool | Unset):  Default: False.
         page (int | Unset):  Default: 1.
         per_page (int | Unset):  Default: 20.
 
@@ -112,6 +127,9 @@ def sync_detailed(
     """
 
     kwargs = _get_kwargs(
+        domain_name=domain_name,
+        service_code=service_code,
+        include_subdomains=include_subdomains,
         page=page,
         per_page=per_page,
     )
@@ -126,15 +144,21 @@ def sync_detailed(
 def sync(
     *,
     client: AuthenticatedClient,
+    domain_name: str | Unset = UNSET,
+    service_code: str | Unset = UNSET,
+    include_subdomains: bool | Unset = False,
     page: int | Unset = 1,
     per_page: int | Unset = 20,
 ) -> ApiError | HostingPaginatedListResponse | None:
     """List all hostings
 
      Lists the active main hostings of the account, one for each hosting purchase; their subdomains are
-    not included
+    included only with `include_subdomains`. The filters find a hosting by its name or by its service
 
     Args:
+        domain_name (str | Unset):
+        service_code (str | Unset):
+        include_subdomains (bool | Unset):  Default: False.
         page (int | Unset):  Default: 1.
         per_page (int | Unset):  Default: 20.
 
@@ -148,6 +172,9 @@ def sync(
 
     return sync_detailed(
         client=client,
+        domain_name=domain_name,
+        service_code=service_code,
+        include_subdomains=include_subdomains,
         page=page,
         per_page=per_page,
     ).parsed
@@ -156,15 +183,21 @@ def sync(
 async def asyncio_detailed(
     *,
     client: AuthenticatedClient,
+    domain_name: str | Unset = UNSET,
+    service_code: str | Unset = UNSET,
+    include_subdomains: bool | Unset = False,
     page: int | Unset = 1,
     per_page: int | Unset = 20,
 ) -> Response[ApiError | HostingPaginatedListResponse]:
     """List all hostings
 
      Lists the active main hostings of the account, one for each hosting purchase; their subdomains are
-    not included
+    included only with `include_subdomains`. The filters find a hosting by its name or by its service
 
     Args:
+        domain_name (str | Unset):
+        service_code (str | Unset):
+        include_subdomains (bool | Unset):  Default: False.
         page (int | Unset):  Default: 1.
         per_page (int | Unset):  Default: 20.
 
@@ -177,6 +210,9 @@ async def asyncio_detailed(
     """
 
     kwargs = _get_kwargs(
+        domain_name=domain_name,
+        service_code=service_code,
+        include_subdomains=include_subdomains,
         page=page,
         per_page=per_page,
     )
@@ -189,15 +225,21 @@ async def asyncio_detailed(
 async def asyncio(
     *,
     client: AuthenticatedClient,
+    domain_name: str | Unset = UNSET,
+    service_code: str | Unset = UNSET,
+    include_subdomains: bool | Unset = False,
     page: int | Unset = 1,
     per_page: int | Unset = 20,
 ) -> ApiError | HostingPaginatedListResponse | None:
     """List all hostings
 
      Lists the active main hostings of the account, one for each hosting purchase; their subdomains are
-    not included
+    included only with `include_subdomains`. The filters find a hosting by its name or by its service
 
     Args:
+        domain_name (str | Unset):
+        service_code (str | Unset):
+        include_subdomains (bool | Unset):  Default: False.
         page (int | Unset):  Default: 1.
         per_page (int | Unset):  Default: 20.
 
@@ -212,6 +254,9 @@ async def asyncio(
     return (
         await asyncio_detailed(
             client=client,
+            domain_name=domain_name,
+            service_code=service_code,
+            include_subdomains=include_subdomains,
             page=page,
             per_page=per_page,
         )

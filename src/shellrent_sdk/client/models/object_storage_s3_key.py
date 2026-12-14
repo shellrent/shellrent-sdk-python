@@ -15,9 +15,9 @@ class ObjectStorageS3Key:
 
     object_storage_id: int
     """ Id of the object storage (`GET /api/v3/object-storages/{object_storage_id}`) """
-    sub_account_id: int
-    """ Id of the sub-account of the object storage, the account at the storage that holds its buckets and IAM users
-    (not the account id of the storage) """
+    sub_account_id: int | None
+    """ Id at the storage of the sub-account of the object storage, the account that holds its buckets and IAM
+    users, as shown in the control panel; null if the sub-account has not been created at the storage yet """
     username: None | str
     """ Name of the sub-account at the storage """
     user_id: None | str
@@ -34,6 +34,7 @@ class ObjectStorageS3Key:
     def to_dict(self) -> dict[str, Any]:
         object_storage_id = self.object_storage_id
 
+        sub_account_id: int | None
         sub_account_id = self.sub_account_id
 
         username: None | str
@@ -72,7 +73,12 @@ class ObjectStorageS3Key:
         d = dict(src_dict)
         object_storage_id = d.pop("object_storage_id")
 
-        sub_account_id = d.pop("sub_account_id")
+        def _parse_sub_account_id(data: object) -> int | None:
+            if data is None:
+                return data
+            return cast(int | None, data)
+
+        sub_account_id = _parse_sub_account_id(d.pop("sub_account_id"))
 
         def _parse_username(data: object) -> None | str:
             if data is None:
