@@ -24,9 +24,13 @@ class ObjectStorageBucketChartPointsItem:
     api_calls_count: int
     """ Number of API calls on the day """
     storage_wrote_bytes: int
+    """ Data written to the bucket on the day, in bytes """
     storage_read_bytes: int
+    """ Data read from the bucket on the day, in bytes """
     ingress_traffic_bytes: int
+    """ Incoming traffic of the bucket on the day, in bytes """
     egress_traffic_bytes: int
+    """ Outgoing traffic of the bucket on the day, in bytes """
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:

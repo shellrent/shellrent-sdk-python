@@ -1,3 +1,4 @@
+import datetime
 from http import HTTPStatus
 from typing import Any
 
@@ -16,6 +17,10 @@ def _get_kwargs(
     domain_name: str | Unset = UNSET,
     tld_id: int | Unset = UNSET,
     tld_extension: str | Unset = UNSET,
+    expire_date_from: datetime.date | Unset = UNSET,
+    expire_date_to: datetime.date | Unset = UNSET,
+    registry_expiry_from: datetime.date | Unset = UNSET,
+    registry_expiry_to: datetime.date | Unset = UNSET,
     page: int | Unset = 1,
     per_page: int | Unset = 20,
 ) -> dict[str, Any]:
@@ -29,6 +34,26 @@ def _get_kwargs(
     params["tld_id"] = tld_id
 
     params["tld_extension"] = tld_extension
+
+    json_expire_date_from: str | Unset = UNSET
+    if not isinstance(expire_date_from, Unset):
+        json_expire_date_from = expire_date_from.isoformat()
+    params["expire_date_from"] = json_expire_date_from
+
+    json_expire_date_to: str | Unset = UNSET
+    if not isinstance(expire_date_to, Unset):
+        json_expire_date_to = expire_date_to.isoformat()
+    params["expire_date_to"] = json_expire_date_to
+
+    json_registry_expiry_from: str | Unset = UNSET
+    if not isinstance(registry_expiry_from, Unset):
+        json_registry_expiry_from = registry_expiry_from.isoformat()
+    params["registry_expiry_from"] = json_registry_expiry_from
+
+    json_registry_expiry_to: str | Unset = UNSET
+    if not isinstance(registry_expiry_to, Unset):
+        json_registry_expiry_to = registry_expiry_to.isoformat()
+    params["registry_expiry_to"] = json_registry_expiry_to
 
     params["page"] = page
 
@@ -107,18 +132,28 @@ def sync_detailed(
     domain_name: str | Unset = UNSET,
     tld_id: int | Unset = UNSET,
     tld_extension: str | Unset = UNSET,
+    expire_date_from: datetime.date | Unset = UNSET,
+    expire_date_to: datetime.date | Unset = UNSET,
+    registry_expiry_from: datetime.date | Unset = UNSET,
+    registry_expiry_to: datetime.date | Unset = UNSET,
     page: int | Unset = 1,
     per_page: int | Unset = 20,
 ) -> Response[ApiError | DomainPaginatedListResponse]:
     """List domains
 
-     Get a list of all Domains
+     Get a list of all Domains, with the expiry of their service (`date_expiry`, the date by which they
+    must be renewed) and their data at the registry. The filters on the two expiries answer questions
+    like "which domains expire in the next 30 days"
 
     Args:
         domain_full_name (str | Unset):
         domain_name (str | Unset):
         tld_id (int | Unset):
         tld_extension (str | Unset):
+        expire_date_from (datetime.date | Unset):
+        expire_date_to (datetime.date | Unset):
+        registry_expiry_from (datetime.date | Unset):
+        registry_expiry_to (datetime.date | Unset):
         page (int | Unset):  Default: 1.
         per_page (int | Unset):  Default: 20.
 
@@ -135,6 +170,10 @@ def sync_detailed(
         domain_name=domain_name,
         tld_id=tld_id,
         tld_extension=tld_extension,
+        expire_date_from=expire_date_from,
+        expire_date_to=expire_date_to,
+        registry_expiry_from=registry_expiry_from,
+        registry_expiry_to=registry_expiry_to,
         page=page,
         per_page=per_page,
     )
@@ -153,18 +192,28 @@ def sync(
     domain_name: str | Unset = UNSET,
     tld_id: int | Unset = UNSET,
     tld_extension: str | Unset = UNSET,
+    expire_date_from: datetime.date | Unset = UNSET,
+    expire_date_to: datetime.date | Unset = UNSET,
+    registry_expiry_from: datetime.date | Unset = UNSET,
+    registry_expiry_to: datetime.date | Unset = UNSET,
     page: int | Unset = 1,
     per_page: int | Unset = 20,
 ) -> ApiError | DomainPaginatedListResponse | None:
     """List domains
 
-     Get a list of all Domains
+     Get a list of all Domains, with the expiry of their service (`date_expiry`, the date by which they
+    must be renewed) and their data at the registry. The filters on the two expiries answer questions
+    like "which domains expire in the next 30 days"
 
     Args:
         domain_full_name (str | Unset):
         domain_name (str | Unset):
         tld_id (int | Unset):
         tld_extension (str | Unset):
+        expire_date_from (datetime.date | Unset):
+        expire_date_to (datetime.date | Unset):
+        registry_expiry_from (datetime.date | Unset):
+        registry_expiry_to (datetime.date | Unset):
         page (int | Unset):  Default: 1.
         per_page (int | Unset):  Default: 20.
 
@@ -182,6 +231,10 @@ def sync(
         domain_name=domain_name,
         tld_id=tld_id,
         tld_extension=tld_extension,
+        expire_date_from=expire_date_from,
+        expire_date_to=expire_date_to,
+        registry_expiry_from=registry_expiry_from,
+        registry_expiry_to=registry_expiry_to,
         page=page,
         per_page=per_page,
     ).parsed
@@ -194,18 +247,28 @@ async def asyncio_detailed(
     domain_name: str | Unset = UNSET,
     tld_id: int | Unset = UNSET,
     tld_extension: str | Unset = UNSET,
+    expire_date_from: datetime.date | Unset = UNSET,
+    expire_date_to: datetime.date | Unset = UNSET,
+    registry_expiry_from: datetime.date | Unset = UNSET,
+    registry_expiry_to: datetime.date | Unset = UNSET,
     page: int | Unset = 1,
     per_page: int | Unset = 20,
 ) -> Response[ApiError | DomainPaginatedListResponse]:
     """List domains
 
-     Get a list of all Domains
+     Get a list of all Domains, with the expiry of their service (`date_expiry`, the date by which they
+    must be renewed) and their data at the registry. The filters on the two expiries answer questions
+    like "which domains expire in the next 30 days"
 
     Args:
         domain_full_name (str | Unset):
         domain_name (str | Unset):
         tld_id (int | Unset):
         tld_extension (str | Unset):
+        expire_date_from (datetime.date | Unset):
+        expire_date_to (datetime.date | Unset):
+        registry_expiry_from (datetime.date | Unset):
+        registry_expiry_to (datetime.date | Unset):
         page (int | Unset):  Default: 1.
         per_page (int | Unset):  Default: 20.
 
@@ -222,6 +285,10 @@ async def asyncio_detailed(
         domain_name=domain_name,
         tld_id=tld_id,
         tld_extension=tld_extension,
+        expire_date_from=expire_date_from,
+        expire_date_to=expire_date_to,
+        registry_expiry_from=registry_expiry_from,
+        registry_expiry_to=registry_expiry_to,
         page=page,
         per_page=per_page,
     )
@@ -238,18 +305,28 @@ async def asyncio(
     domain_name: str | Unset = UNSET,
     tld_id: int | Unset = UNSET,
     tld_extension: str | Unset = UNSET,
+    expire_date_from: datetime.date | Unset = UNSET,
+    expire_date_to: datetime.date | Unset = UNSET,
+    registry_expiry_from: datetime.date | Unset = UNSET,
+    registry_expiry_to: datetime.date | Unset = UNSET,
     page: int | Unset = 1,
     per_page: int | Unset = 20,
 ) -> ApiError | DomainPaginatedListResponse | None:
     """List domains
 
-     Get a list of all Domains
+     Get a list of all Domains, with the expiry of their service (`date_expiry`, the date by which they
+    must be renewed) and their data at the registry. The filters on the two expiries answer questions
+    like "which domains expire in the next 30 days"
 
     Args:
         domain_full_name (str | Unset):
         domain_name (str | Unset):
         tld_id (int | Unset):
         tld_extension (str | Unset):
+        expire_date_from (datetime.date | Unset):
+        expire_date_to (datetime.date | Unset):
+        registry_expiry_from (datetime.date | Unset):
+        registry_expiry_to (datetime.date | Unset):
         page (int | Unset):  Default: 1.
         per_page (int | Unset):  Default: 20.
 
@@ -268,6 +345,10 @@ async def asyncio(
             domain_name=domain_name,
             tld_id=tld_id,
             tld_extension=tld_extension,
+            expire_date_from=expire_date_from,
+            expire_date_to=expire_date_to,
+            registry_expiry_from=registry_expiry_from,
+            registry_expiry_to=registry_expiry_to,
             page=page,
             per_page=per_page,
         )

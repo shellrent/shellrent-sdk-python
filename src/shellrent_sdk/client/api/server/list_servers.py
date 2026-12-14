@@ -12,11 +12,17 @@ from ...types import UNSET, Response, Unset
 
 def _get_kwargs(
     *,
+    hostname: str | Unset = UNSET,
+    service_code: str | Unset = UNSET,
     page: int | Unset = 1,
     per_page: int | Unset = 20,
 ) -> dict[str, Any]:
 
     params: dict[str, Any] = {}
+
+    params["hostname"] = hostname
+
+    params["service_code"] = service_code
 
     params["page"] = page
 
@@ -91,14 +97,18 @@ def _build_response(
 def sync_detailed(
     *,
     client: AuthenticatedClient,
+    hostname: str | Unset = UNSET,
+    service_code: str | Unset = UNSET,
     page: int | Unset = 1,
     per_page: int | Unset = 20,
 ) -> Response[ApiError | ServerPaginatedListResponse]:
     """List servers
 
-     Get list of servers
+     Get list of servers. The filters find a server by its hostname or by its service
 
     Args:
+        hostname (str | Unset):
+        service_code (str | Unset):
         page (int | Unset):  Default: 1.
         per_page (int | Unset):  Default: 20.
 
@@ -111,6 +121,8 @@ def sync_detailed(
     """
 
     kwargs = _get_kwargs(
+        hostname=hostname,
+        service_code=service_code,
         page=page,
         per_page=per_page,
     )
@@ -125,14 +137,18 @@ def sync_detailed(
 def sync(
     *,
     client: AuthenticatedClient,
+    hostname: str | Unset = UNSET,
+    service_code: str | Unset = UNSET,
     page: int | Unset = 1,
     per_page: int | Unset = 20,
 ) -> ApiError | ServerPaginatedListResponse | None:
     """List servers
 
-     Get list of servers
+     Get list of servers. The filters find a server by its hostname or by its service
 
     Args:
+        hostname (str | Unset):
+        service_code (str | Unset):
         page (int | Unset):  Default: 1.
         per_page (int | Unset):  Default: 20.
 
@@ -146,6 +162,8 @@ def sync(
 
     return sync_detailed(
         client=client,
+        hostname=hostname,
+        service_code=service_code,
         page=page,
         per_page=per_page,
     ).parsed
@@ -154,14 +172,18 @@ def sync(
 async def asyncio_detailed(
     *,
     client: AuthenticatedClient,
+    hostname: str | Unset = UNSET,
+    service_code: str | Unset = UNSET,
     page: int | Unset = 1,
     per_page: int | Unset = 20,
 ) -> Response[ApiError | ServerPaginatedListResponse]:
     """List servers
 
-     Get list of servers
+     Get list of servers. The filters find a server by its hostname or by its service
 
     Args:
+        hostname (str | Unset):
+        service_code (str | Unset):
         page (int | Unset):  Default: 1.
         per_page (int | Unset):  Default: 20.
 
@@ -174,6 +196,8 @@ async def asyncio_detailed(
     """
 
     kwargs = _get_kwargs(
+        hostname=hostname,
+        service_code=service_code,
         page=page,
         per_page=per_page,
     )
@@ -186,14 +210,18 @@ async def asyncio_detailed(
 async def asyncio(
     *,
     client: AuthenticatedClient,
+    hostname: str | Unset = UNSET,
+    service_code: str | Unset = UNSET,
     page: int | Unset = 1,
     per_page: int | Unset = 20,
 ) -> ApiError | ServerPaginatedListResponse | None:
     """List servers
 
-     Get list of servers
+     Get list of servers. The filters find a server by its hostname or by its service
 
     Args:
+        hostname (str | Unset):
+        service_code (str | Unset):
         page (int | Unset):  Default: 1.
         per_page (int | Unset):  Default: 20.
 
@@ -208,6 +236,8 @@ async def asyncio(
     return (
         await asyncio_detailed(
             client=client,
+            hostname=hostname,
+            service_code=service_code,
             page=page,
             per_page=per_page,
         )

@@ -33,7 +33,8 @@ class InvoiceRow:
     """ Purchase of the row; null when the row is not for a purchase """
     description: str
     unit_description: None | str
-    """ Unit of `unit_quantity`: `h` (hours) or `m` (minutes); null when the row is not priced by unit """
+    """ Unit of `unit_quantity`: `h` (hours), `m` (minutes), `seat` (seats, for Microsoft 365) or `TB` (terabytes,
+    for Object Storage); null when the row is not priced by unit """
     unit_quantity: float | None
     """ Quantity, in the unit of `unit_description`; null when the row is not priced by unit """
     unit_amount: Amount

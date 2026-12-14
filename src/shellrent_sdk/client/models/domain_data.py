@@ -25,7 +25,9 @@ class DomainData:
     """ Nameservers of the domain at the registry, as a text in the format of the registry (usually hostnames
     separated by commas) """
     registry_expiry: datetime.datetime | None
-    """ Expiry of the domain at the registry """
+    """ Expiry of the domain at the registry; null when the registry does not report it. It is not the date by which
+    the domain must be renewed: that is `date_expiry` of the domain, the expiry of the service, which can differ
+    from this one """
     registry_created: datetime.datetime | None
     """ Registration of the domain at the registry """
     registry_updated: datetime.datetime | None

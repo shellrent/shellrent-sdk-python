@@ -7,6 +7,51 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.0.0] - 2026-12-14
+
+Regenerated from the Shellrent API specification with the purchase of a hosting from the shop, the filters on the
+expiries of the domains and the search filters of hostings and servers. No function, model or parameter is renamed
+or removed; the major version is for the fields of the responses that can now be `None` and the new required fields
+of the response models (see Changed).
+
+### Added
+
+- `list_hosting_products`, `check_hosting_domain_availability` and `buy_hosting` (`shop`; `GET /api/v3/shop/hosting`,
+  `GET /api/v3/shop/hosting/domain-availability`, `POST /api/v3/shop/hosting`): the hosting products that can be
+  ordered, what can be bought with a hosting on a domain (the domain, its DNS management, the hosting services) and
+  the purchase of a hosting, with the domain or its DNS management if requested. Not available to sub-accounts.
+- `BuyServiceHostingRequest` (with `BuyServiceHostingRequestConfiguration`, `BuyServiceHostingRequestData` and
+  `BuyServiceHostingRequestDataContactData`), `HostingDomainAvailability`, `HostingDomainAvailabilityResponse`,
+  `HostingDomainChoice`, `HostingDnsChoice`, `HostingServiceChoice` and the enums `HostingDomainStatus`,
+  `HostingDomainChoiceStrategy` (`A` registration, `T` transfer, `R` restore) and `HostingDomainRejectionReason`.
+- `ApiErrorMetaType0.reason`: the code of the reason of a 409 (error 1400) for the operations that document it,
+  like `buy_hosting` (a `HostingDomainRejectionReason` value).
+- `list_domains`: keyword-only filters `expire_date_from`, `expire_date_to` (expiry of the service, `date_expiry`),
+  `registry_expiry_from` and `registry_expiry_to` (expiry at the registry), all `datetime.date`.
+- `Domain.purchase_id` and `Domain.date_expiry` (`datetime.date | None`, the date by which the domain must be
+  renewed), also in `DomainDetail`.
+- `list_hostings`: keyword-only filters `domain_name`, `service_code` and `include_subdomains` (default `False`);
+  with `include_subdomains` the list also contains the subdomains.
+- `list_servers`: keyword-only filters `hostname` and `service_code`.
+- `HostingDnsRecord.group` (`HostingDnsRecordGroup`: `web`, `mail`) and `HostingDnsRecord.source`
+  (`HostingDnsRecordSource`: `server`, `dkim`): `list_hosting_dns_records` also returns the TXT record of the active
+  DKIM key and, in the `A` records, the dedicated IP of the hosting.
+- `HostingSslCertificateCanInstallReason.NOT_SUPPORTED`: the SSL certificates of the hosting are managed from its
+  control panel (cPanel hostings).
+- The `X-RateLimit-Limit`, `X-RateLimit-Remaining` and `X-RateLimit-Reset` headers are documented on the responses;
+  they are read from `Response.headers` of the `*_detailed` functions.
+
+### Changed
+
+- `HostingDnsRecord.dns_record_id` is `int | None`: `None` for the DKIM record. Code that uses it as an `int` must
+  handle `None`.
+- `ObjectStorageS3Key.sub_account_id` is `int | None`: `None` until the sub-account is created at the storage.
+- New required fields in the constructors of `Domain`, `DomainDetail` (`purchase_id`, `date_expiry`) and
+  `HostingDnsRecord` (`group`, `source`): code that builds these models by hand, for example in tests, must pass
+  them.
+- Descriptions updated: the search of `list_purchases`, `DomainData.registry_expiry`, `Domain.domain_data`,
+  `InvoiceRow.unit_description` (`seat`, `TB`), `Service.is_quantifiable` and the 409 responses.
+
 ## [1.1.0] - 2026-10-30
 
 Regenerated from the Shellrent API specification with the new SSL checks of the hosting and the discounted
@@ -191,7 +236,8 @@ paths, parameters and models: see the lists below to update the code written for
   `invalid_client` or, for its rate limit, `rate_limited`.
 - The `shellrent` command, with `shellrent api` and `shellrent token`.
 
-[Unreleased]: https://github.com/shellrent/shellrent-sdk-python/compare/v1.1.0...HEAD
+[Unreleased]: https://github.com/shellrent/shellrent-sdk-python/compare/v2.0.0...HEAD
+[2.0.0]: https://github.com/shellrent/shellrent-sdk-python/compare/v1.1.0...v2.0.0
 [1.1.0]: https://github.com/shellrent/shellrent-sdk-python/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/shellrent/shellrent-sdk-python/compare/v0.3.0...v1.0.0
 [0.3.0]: https://github.com/shellrent/shellrent-sdk-python/compare/v0.2.0...v0.3.0
